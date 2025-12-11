@@ -1,0 +1,18 @@
+# Security settings for API directory
+# Prevent direct access to config.php
+
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Enable CORS for API endpoints
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+

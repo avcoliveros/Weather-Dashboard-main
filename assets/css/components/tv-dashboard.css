@@ -1,0 +1,61 @@
+/* TV Dashboard Specific Styles */
+
+:root {
+    /* Color Variables */
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --light-color: #ecf0f1;
+    --dark-color: #2c3e50;
+    --success-color: #2ecc71;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --header-bg: rgba(44, 62, 80, 0.95);
+    --footer-bg: rgba(44, 62, 80, 0.95);
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Base Styles */
+.tv-dashboard {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Header Styles */
+.tv-dashboard .dashboard-header {
+    background: var(--header-bg);
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 100;
+}
+
+.tv-dashboard .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Add more component styles here... */
+
+/* Responsive Styles */
+@media (max-width: 1200px) {
+    .tv-dashboard .current-weather {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Add more media queries as needed */

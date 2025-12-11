@@ -1,0 +1,45 @@
+/* Page-load reveal animations for dashboard grids */
+
+:root {
+    --reveal-duration: 600ms;
+    --reveal-ease: cubic-bezier(.2,.9,.2,1);
+}
+
+.dashboard-grid .grid-card-1,
+.dashboard-grid .grid-card-2,
+.dashboard-grid .grid-card-3,
+.dashboard-grid .grid-card-4,
+.dashboard-grid .grid-card-5 {
+    opacity: 0;
+    transform: translateY(10px) scale(0.996);
+    will-change: opacity, transform;
+}
+
+.animate .dashboard-grid .grid-card-1 { animation: reveal var(--reveal-duration) var(--reveal-ease) 900ms both; }
+.animate .dashboard-grid .grid-card-2 { animation: reveal var(--reveal-duration) var(--reveal-ease) 1100ms both; }
+.animate .dashboard-grid .grid-card-3 { animation: reveal var(--reveal-duration) var(--reveal-ease) 1200ms both; }
+.animate .dashboard-grid .grid-card-4 { animation: reveal var(--reveal-duration) var(--reveal-ease) 1300ms both; }
+.animate .dashboard-grid .grid-card-5 { animation: reveal var(--reveal-duration) var(--reveal-ease) 1400ms both; }
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(10px) scale(0.996); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Slight stagger for inner card content to feel lively */
+.animate .grid-card-1 *,
+.animate .grid-card-2 *,
+.animate .grid-card-3 *,
+.animate .grid-card-4 *,
+.animate .grid-card-5 * {
+    animation: none;
+}
+
+/* reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-grid .grid-card-1,
+    .dashboard-grid .grid-card-2,
+    .dashboard-grid .grid-card-3,
+    .dashboard-grid .grid-card-4,
+    .dashboard-grid .grid-card-5 { opacity:1; transform:none; animation:none }
+}

@@ -1,0 +1,1392 @@
+/* Additional responsive tweaks layered on top of styles.css
+ * Targets: phones, laptops/desktops, and large TV displays
+ * 
+ * All responsive code from styles.css has been moved here for better organization
+ */
+
+/* Loading Screen Responsive */
+@media (max-width: 768px) {
+    .loading-spinner {
+        width: 48px;
+        height: 48px;
+        border-width: 4px;
+        margin-bottom: 20px;
+    }
+    
+    .loading-text {
+        font-size: 20px;
+    }
+    
+    .loading-subtext {
+        font-size: 14px;
+    }
+}
+
+/* Small phones: stack content, tighten paddings and fonts */
+@media (max-width: 600px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    height: auto;
+    overflow-y: visible;
+  }
+
+  body {
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    min-height: 100vh;
+    height: auto;
+    position: relative;
+  }
+
+  /* Header improvements for mobile */
+  .header {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+  }
+
+  .logo-container {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .logo-graphic {
+    height: 45px;
+  }
+
+  .logo-graphic img {
+    max-height: 45px;
+    width: auto;
+  }
+
+  .header-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    padding: 8px 12px;
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  /* Dashboard grid improvements */
+  .dashboard-grid {
+    padding: 12px 10px;
+    gap: 16px;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .grid-card-1,
+  .grid-card-2,
+  .grid-card-3,
+  .grid-card-4,
+  .grid-card-5 {
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.15);
+    padding: 16px 14px;
+    width: 100%;
+    min-height: auto;
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    margin-bottom: 0;
+    position: relative;
+    background: radial-gradient(circle at top left, #ffffff 0%, #f3f8ff 42%, #e6f2ff 100%);
+  }
+
+  /* Grid Card 1 - Main Weather - Professional Mobile Layout */
+  .grid-card-1 {
+    min-height: auto;
+    padding: 18px 16px;
+  }
+
+  .grid1-greeting {
+    font-size: clamp(14px, 4vw, 18px);
+    margin-bottom: 16px;
+    line-height: 1.3;
+    padding-bottom: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    border-bottom: 1px solid rgba(13, 71, 161, 0.1);
+  }
+
+  .grid1-greeting::after {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    display: block;
+    opacity: 0.7;
+  }
+
+  .grid1-inner {
+    gap: 20px;
+    flex-direction: column;
+    height: auto;
+    min-height: auto;
+  }
+
+  .grid1-left,
+  .grid1-center,
+  .grid1-side {
+    width: 100%;
+    flex: initial;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Reorder: Center (temp + icon) first, then left (sunrise/sunset), then side */
+  .grid1-left {
+    order: 2;
+    gap: 12px;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .grid1-center {
+    order: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 12px 0;
+    background: linear-gradient(135deg, rgba(227, 242, 253, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .grid1-side {
+    order: 3;
+    margin-top: 12px;
+    border-top: 1px solid rgba(13, 71, 161, 0.08);
+    padding-top: 16px;
+  }
+
+  /* Temperature - larger and more prominent */
+  .temp-large {
+    font-size: clamp(56px, 14vw, 72px);
+    line-height: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .temp-unit {
+    font-size: clamp(24px, 6vw, 32px);
+    margin-top: 4px;
+  }
+
+  /* Weather icon next to temperature */
+  .center-graphic {
+    width: clamp(80px, 20vw, 110px);
+    height: clamp(80px, 20vw, 110px);
+    margin: 0;
+    filter: drop-shadow(0 8px 16px rgba(13, 71, 161, 0.2));
+  }
+
+  .center-label {
+    display: none; /* Hide on mobile, icon is enough */
+  }
+
+  /* Sunrise/Sunset - side by side layout */
+  .sun-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .sun-item {
+    gap: 10px;
+    padding: 12px 10px;
+    background: rgba(227, 242, 253, 0.5);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .sun-item:active {
+    transform: scale(0.98);
+    background: rgba(227, 242, 253, 0.7);
+  }
+
+  .sun-ico {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .sun-ico img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  .sun-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .sun-label {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .sun-time {
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .side-panel {
+    gap: 12px;
+    padding: 16px 12px;
+    background: linear-gradient(160deg, rgba(243, 247, 255, 0.8) 0%, rgba(225, 242, 255, 0.6) 40%, rgba(248, 251, 255, 0.9) 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+  }
+
+  .side-location {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .side-time {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .side-weather {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(13, 71, 161, 0.1);
+    width: 100%;
+  }
+
+  .side-weather-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 6px;
+  }
+
+  .side-weather-arrow-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 8px;
+  }
+
+  .side-weather-arrow {
+    width: 48px;
+    height: 48px;
+    transform-origin: center center;
+    transition: transform 0.5s ease-out;
+    display: block;
+  }
+
+  .side-condition {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .side-wind {
+    font-size: 13px;
+    color: #0D47A1;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .side-wind-direction {
+    font-size: 11px;
+    color: #1976D2;
+    font-weight: 600;
+    text-align: center;
+    margin: 2px 0 0 0;
+    line-height: 1.4;
+    text-transform: capitalize;
+    opacity: 0.9;
+  }
+
+  .side-humidity {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(13, 71, 161, 0.12);
+    width: 100%;
+  }
+
+  /* Grid Card 2 - Hourly Forecast */
+  .grid-card-2 {
+    min-height: 200px;
+  }
+
+  .hourly-header {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #0D47A1;
+  }
+
+  .hourly-track-wrapper {
+    gap: 6px;
+    position: relative;
+  }
+
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  .hourly-track {
+    flex: 1;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hourly-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hourly-card {
+    padding: 16px 12px 14px;
+    min-width: 110px;
+    flex-shrink: 0;
+  }
+
+  .hourly-time {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .hourly-icon img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hourly-temp {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+
+  .hourly-meta {
+    font-size: 10px;
+  }
+
+  /* Grid Card 3 - Clock */
+  .grid-card-3 {
+    min-height: 180px;
+  }
+
+  .clock-card {
+    padding: 18px 16px;
+    gap: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clock-face {
+    width: 110px;
+    height: 110px;
+    border-width: 3px;
+    flex-shrink: 0;
+  }
+
+  .clock-info {
+    text-align: center;
+    width: 100%;
+  }
+
+  .clock-time {
+    font-size: clamp(30px, 8vw, 42px);
+    margin-bottom: 6px;
+  }
+
+  /* Improve touch targets for mobile */
+  .carousel-arrow,
+  .nav-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better spacing for carousel dots */
+  .carousel-dots {
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  .carousel-dots button {
+    width: 8px;
+    height: 8px;
+  }
+
+  /* Prevent horizontal scroll */
+  * {
+    max-width: 100%;
+  }
+
+  img, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Ensure cards don't collapse */
+  .grid-card-1,
+  .grid-card-2,
+  .grid-card-3,
+  .grid-card-4,
+  .grid-card-5 {
+    opacity: 1;
+    visibility: visible;
+    display: block !important;
+  }
+
+  /* Better visual separation */
+  .grid-card-1 {
+    border-left: 3px solid #4CAF50;
+  }
+
+  /* Improve loading state on mobile */
+  .loading-screen {
+    position: fixed;
+    z-index: 10000;
+  }
+
+  .clock-date {
+    font-size: 13px;
+  }
+
+  .clock-meta {
+    font-size: 11px;
+  }
+
+  /* Grid Card 4 - Wind */
+  .grid-card-4 {
+    min-height: 220px;
+  }
+
+  .wind-card {
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .wind-header {
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .wind-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .wind-sub {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  .wind-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wind-main {
+    gap: 10px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .wind-value {
+    font-size: clamp(36px, 9vw, 52px);
+    line-height: 1;
+  }
+
+  .wind-direction {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .wind-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .wind-arrow {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .wind-graph {
+    flex: 1;
+    min-height: 50px;
+  }
+
+  .wind-meta {
+    gap: 12px;
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .meta-item {
+    gap: 4px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+  }
+
+  .meta-value {
+    font-size: 12px;
+  }
+
+  /* Grid Card 5 - Summary Metrics */
+  .grid-card-5 {
+    min-height: 200px;
+  }
+
+  .summary-inner {
+    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  .metric {
+    gap: 8px;
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 12px;
+    background: rgba(13, 71, 161, 0.03);
+    transition: background 0.2s ease;
+  }
+
+  .metric:hover {
+    background: rgba(13, 71, 161, 0.06);
+  }
+
+  .metric-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .metric-icon img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .metric-value {
+    font-size: clamp(22px, 6vw, 30px);
+    font-weight: 700;
+    color: #0D47A1;
+    line-height: 1.2;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #546E7A;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Ensure all content is visible */
+  .side-panel {
+    width: 100%;
+    text-align: center;
+  }
+
+  .side-weather {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Better spacing for sun items */
+  .sun-item {
+    padding: 10px 12px;
+    background: rgba(13, 71, 161, 0.04);
+    border-radius: 10px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Improve carousel visibility */
+  .hourly-carousel {
+    width: 100%;
+  }
+
+  /* Ensure proper text wrapping */
+  .grid1-greeting,
+  .side-location,
+  .side-condition {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* CRITICAL: Fix scrolling to access all cards including Grid 5 */
+  body {
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    height: auto !important;
+  }
+
+  .dashboard-grid {
+    padding-bottom: 60px !important;
+    min-height: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  /* Ensure all cards are visible and scrollable */
+  .grid-card-1,
+  .grid-card-2,
+  .grid-card-3,
+  .grid-card-4,
+  .grid-card-5 {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+}
+
+/* Medium phones / small tablets */
+@media (min-width: 601px) and (max-width: 767px) {
+  html {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .dashboard-grid {
+    padding-bottom: 20px;
+    min-height: auto;
+    height: auto;
+  }
+
+  .header {
+    padding: 14px 18px;
+  }
+
+  .header-nav {
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    padding: 9px 16px;
+  }
+
+  .dashboard-grid {
+    gap: clamp(16px, 2vw, 20px);
+    padding: clamp(14px, 2vw, 18px);
+  }
+
+  .grid-card-1,
+  .grid-card-2,
+  .grid-card-3,
+  .grid-card-4,
+  .grid-card-5 {
+    border-radius: 22px;
+    padding: 16px 18px;
+  }
+
+  .temp-large {
+    font-size: clamp(56px, 8vw, 72px);
+  }
+
+  .center-graphic {
+    width: clamp(120px, 20vw, 160px);
+    height: clamp(120px, 20vw, 160px);
+  }
+}
+
+/* Tablets / laptops: default behavior, just slightly relax gap on medium screens */
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* Grid Card 1 responsive from styles.css */
+  .grid1-greeting {
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    text-align: center;
+  }
+
+  .grid1-inner {
+    flex-direction: column;
+    padding: 8px;
+    height: calc(100% - 45px);
+  }
+
+  .grid1-left,
+  .grid1-center,
+  .grid1-side {
+    flex: initial;
+    width: 100%;
+    align-items: center;
+  }
+
+  .temp-large {
+    font-size: 48px;
+  }
+
+  .center-graphic {
+    width: 120px;
+    height: 120px;
+  }
+
+  .sun-ico {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* Hourly carousel responsive */
+  .hourly-card {
+    min-width: 100%;
+  }
+
+  .carousel-arrow.left {
+    left: 6px;
+  }
+
+  .carousel-arrow.right {
+    right: 6px;
+  }
+
+  /* Wind card responsive */
+  .wind-body {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wind-value {
+    font-size: 22px;
+  }
+
+  .wind-graph-svg {
+    height: 40px;
+  }
+
+  .wind-meta {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  /* Summary metrics responsive */
+  .summary-inner {
+    flex-direction: column;
+    gap: 16px;
+    padding: 14px;
+  }
+
+  .metric {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .metric-icon img,
+  .metric-icon svg {
+    width: auto;
+    height: 60px;
+  }
+
+  .metric-value {
+    font-size: 18px;
+  }
+
+  /* Header responsive */
+  .header {
+    padding: 15px 20px;
+  }
+
+  .header-nav {
+    gap: 12px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+
+  /* Dashboard grid responsive */
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: clamp(16px, 2vw, 20px);
+    padding: clamp(14px, 2vw, 18px);
+    padding-bottom: 20px;
+    min-height: auto;
+    height: auto;
+  }
+
+  .grid-card-1,
+  .grid-card-2,
+  .grid-card-3,
+  .grid-card-4,
+  .grid-card-5 {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  /* Clock card responsive */
+  .clock-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .clock-face {
+    width: 120px;
+    height: 120px;
+    border-width: 4px;
+  }
+
+  .clock-info {
+    align-items: center;
+  }
+
+  .clock-time {
+    font-size: 44px;
+  }
+
+  /* Gas page responsive */
+  .gas-main {
+    padding: 16px;
+  }
+
+  .gas-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .gas-schedule-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .gas-schedule-time {
+    margin: 0;
+  }
+}
+
+/* Large desktops / TV-style displays: optimized for distant viewing */
+@media (min-width: 1600px) {
+  /* Base layout improvements */
+  body {
+    overflow: hidden;
+  }
+
+  .header {
+    padding: clamp(16px, 1.5vw, 24px) clamp(32px, 4vw, 60px);
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+  }
+
+  .logo-graphic {
+    height: clamp(70px, 5vw, 90px);
+  }
+
+  .header-nav {
+    gap: clamp(20px, 2vw, 32px);
+  }
+
+  .nav-link {
+    font-size: clamp(16px, 1.3vw, 20px);
+    padding: clamp(12px, 1.2vw, 16px) clamp(20px, 2vw, 28px);
+    border-radius: 999px;
+    min-height: 56px;
+  }
+
+  /* Dashboard grid - optimized for large screens */
+  .dashboard-grid {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: clamp(24px, 2.5vw, 40px);
+    gap: clamp(24px, 2.5vw, 35px);
+    min-height: calc(100vh - 140px);
+  }
+
+  /* Enhanced card styling for TV viewing */
+  .grid-card-1,
+  .grid-card-2,
+  .grid-card-3,
+  .grid-card-4,
+  .grid-card-5 {
+    border-radius: 32px;
+    box-shadow: 0 20px 50px rgba(13, 71, 161, 0.15);
+    padding: clamp(24px, 2.5vw, 32px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .grid-card-1:hover,
+  .grid-card-2:hover,
+  .grid-card-3:hover,
+  .grid-card-4:hover,
+  .grid-card-5:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(13, 71, 161, 0.2);
+  }
+
+  /* Grid Card 1 - Main Weather (Enhanced for TV) */
+  .grid-card-1 {
+    padding: clamp(28px, 3vw, 40px);
+  }
+
+  .grid1-greeting {
+    font-size: clamp(22px, 2vw, 28px);
+    margin-bottom: clamp(20px, 2vw, 28px);
+    padding-bottom: clamp(14px, 1.5vw, 20px);
+  }
+
+  .grid1-greeting::after {
+    font-size: clamp(14px, 1.2vw, 18px);
+    margin-top: 8px;
+  }
+
+  .grid1-inner {
+    gap: clamp(28px, 3vw, 40px);
+  }
+
+  .temp-large {
+    font-size: clamp(96px, 8vw, 140px);
+    line-height: 1;
+  }
+
+  .temp-unit {
+    font-size: clamp(32px, 3vw, 48px);
+    margin-top: clamp(12px, 1.2vw, 18px);
+  }
+
+  .sun-list {
+    gap: clamp(16px, 1.8vw, 24px);
+    margin-top: clamp(8px, 1vw, 12px);
+  }
+
+  .sun-item {
+    padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 28px);
+    border-radius: 20px;
+    gap: clamp(14px, 1.5vw, 20px);
+  }
+
+  .sun-ico {
+    width: clamp(64px, 5vw, 80px);
+    height: clamp(64px, 5vw, 80px);
+  }
+
+  .sun-ico img {
+    width: auto;
+    height: clamp(56px, 4.5vw, 72px);
+  }
+
+  .sun-label {
+    font-size: clamp(14px, 1.2vw, 18px);
+  }
+
+  .sun-time {
+    font-size: clamp(24px, 2.2vw, 32px);
+  }
+
+  .center-graphic {
+    width: clamp(200px, 16vw, 280px);
+    height: clamp(200px, 16vw, 280px);
+    filter: drop-shadow(0 24px 40px rgba(13, 71, 161, 0.3));
+  }
+
+  .center-label {
+    font-size: clamp(24px, 2.2vw, 32px);
+    margin-top: clamp(12px, 1.2vw, 18px);
+  }
+
+  .side-panel {
+    padding: clamp(20px, 2.2vw, 28px) clamp(22px, 2.5vw, 32px);
+    border-radius: 24px;
+    gap: clamp(14px, 1.5vw, 20px);
+  }
+
+  .side-location {
+    font-size: clamp(18px, 1.6vw, 24px);
+  }
+
+  .side-time {
+    font-size: clamp(28px, 2.5vw, 36px);
+  }
+
+  .side-weather-icon {
+    width: clamp(80px, 6vw, 100px);
+    height: clamp(80px, 6vw, 100px);
+  }
+
+  .side-weather-arrow-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(80px, 6vw, 100px);
+    height: clamp(80px, 6vw, 100px);
+    margin: 0 auto;
+  }
+
+  .side-weather-arrow {
+    width: clamp(80px, 6vw, 100px);
+    height: clamp(80px, 6vw, 100px);
+    transform-origin: center center;
+    transition: transform 0.5s ease-out;
+  }
+
+  .side-weather {
+    gap: clamp(12px, 1.3vw, 16px);
+    padding-top: clamp(10px, 1.2vw, 14px);
+  }
+
+  .side-wind {
+    font-size: clamp(18px, 1.6vw, 24px);
+    color: #0D47A1;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .side-wind-direction {
+    font-size: clamp(15px, 1.3vw, 20px);
+    color: #1976D2;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+    line-height: 1.3;
+    text-transform: capitalize;
+    opacity: 0.85;
+  }
+
+  .side-humidity {
+    margin-top: clamp(8px, 1vw, 12px);
+    padding-top: clamp(10px, 1.2vw, 14px);
+  }
+
+  .side-wind-direction {
+    font-size: clamp(16px, 1.4vw, 22px);
+    color: #0D47A1;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: clamp(8px, 1vw, 12px);
+    text-transform: capitalize;
+  }
+
+  .side-humidity {
+    font-size: clamp(16px, 1.4vw, 22px);
+  }
+
+  /* Grid Card 2 - Hourly Forecast (Enhanced) */
+  .grid-card-2 {
+    padding: clamp(24px, 2.5vw, 32px);
+  }
+
+  .hourly-header {
+    font-size: clamp(22px, 2vw, 28px);
+    margin-bottom: clamp(16px, 1.8vw, 24px);
+  }
+
+  .hourly-card {
+    padding: clamp(24px, 2.5vw, 32px) clamp(20px, 2.2vw, 28px);
+    border-radius: 24px;
+    gap: clamp(12px, 1.3vw, 18px);
+    min-width: calc((100% - 54px) / 3);
+  }
+
+  .hourly-time {
+    font-size: clamp(18px, 1.6vw, 24px);
+  }
+
+  .hourly-icon img {
+    width: clamp(80px, 6vw, 100px);
+    height: clamp(80px, 6vw, 100px);
+  }
+
+  .hourly-temp {
+    font-size: clamp(20px, 1.8vw, 26px);
+  }
+
+  .hourly-meta {
+    font-size: clamp(14px, 1.2vw, 18px);
+  }
+
+  .carousel-arrow {
+    width: clamp(48px, 4vw, 60px);
+    height: clamp(48px, 4vw, 60px);
+    font-size: clamp(20px, 1.8vw, 26px);
+  }
+
+  /* Grid Card 3 - Clock (Enhanced) */
+  .grid-card-3 {
+    padding: clamp(28px, 3vw, 40px);
+  }
+
+  .clock-card {
+    gap: clamp(32px, 3.5vw, 48px);
+    padding: clamp(12px, 1.5vw, 20px);
+  }
+
+  .clock-face {
+    width: clamp(180px, 14vw, 240px);
+    height: clamp(180px, 14vw, 240px);
+    border-width: clamp(6px, 0.6vw, 8px);
+  }
+
+  .clock-hand {
+    width: clamp(5px, 0.5vw, 6px);
+  }
+
+  .hand-hour {
+    height: clamp(54px, 4.5vw, 70px);
+  }
+
+  .hand-minute {
+    height: clamp(78px, 6.5vw, 100px);
+  }
+
+  .clock-center {
+    width: clamp(18px, 1.5vw, 22px);
+    height: clamp(18px, 1.5vw, 22px);
+  }
+
+  .clock-time {
+    font-size: clamp(48px, 4.5vw, 64px);
+  }
+
+  .clock-date {
+    font-size: clamp(20px, 1.8vw, 26px);
+  }
+
+  .clock-meta {
+    font-size: clamp(18px, 1.6vw, 24px);
+  }
+
+  /* Grid Card 4 - Wind (Enhanced) */
+  .grid-card-4 {
+    padding: clamp(24px, 2.5vw, 32px);
+  }
+
+  .wind-title {
+    font-size: clamp(24px, 2.2vw, 32px);
+  }
+
+  .wind-sub {
+    font-size: clamp(16px, 1.4vw, 22px);
+    padding: clamp(6px, 0.7vw, 10px) clamp(14px, 1.5vw, 20px);
+  }
+
+  .wind-value {
+    font-size: clamp(48px, 4.5vw, 64px);
+  }
+
+  .wind-unit {
+    font-size: clamp(20px, 1.8vw, 26px);
+  }
+
+  .wind-direction {
+    font-size: clamp(20px, 1.8vw, 26px);
+  }
+
+  .wind-arrow {
+    width: clamp(64px, 5.5vw, 80px);
+    height: clamp(64px, 5.5vw, 80px);
+  }
+
+  .wind-graph {
+    height: clamp(70px, 6vw, 90px);
+  }
+
+  .wind-graph-svg {
+    height: clamp(70px, 6vw, 90px);
+  }
+
+  .wind-meta {
+    gap: clamp(20px, 2.2vw, 28px);
+    margin-top: clamp(16px, 1.8vw, 24px);
+  }
+
+  .meta-label {
+    font-size: clamp(16px, 1.4vw, 22px);
+  }
+
+  .meta-value {
+    font-size: clamp(22px, 2vw, 28px);
+  }
+
+  /* Grid Card 5 - Summary Metrics (Enhanced) */
+  .grid-card-5 {
+    padding: clamp(28px, 3vw, 40px);
+  }
+
+  .summary-inner {
+    gap: clamp(24px, 2.5vw, 32px);
+    padding: clamp(20px, 2.2vw, 28px) clamp(24px, 2.5vw, 32px);
+    border-radius: 28px;
+  }
+
+  .metric {
+    gap: clamp(12px, 1.3vw, 18px);
+  }
+
+  .metric-icon img,
+  .metric-icon svg {
+    width: auto;
+    height: clamp(90px, 7.5vw, 120px);
+  }
+
+  .metric-value {
+    font-size: clamp(28px, 2.5vw, 36px);
+  }
+
+  .metric-label {
+    font-size: clamp(18px, 1.6vw, 24px);
+  }
+
+  /* Enhanced loading screen for TV */
+  .loading-spinner {
+    width: clamp(80px, 7vw, 100px);
+    height: clamp(80px, 7vw, 100px);
+    border-width: clamp(6px, 0.6vw, 8px);
+  }
+
+  .loading-text {
+    font-size: clamp(32px, 3vw, 40px);
+  }
+
+  .loading-subtext {
+    font-size: clamp(20px, 1.8vw, 26px);
+  }
+}
+
+/* Ultra-wide / 4K TV displays (1920px and above) */
+@media (min-width: 1920px) {
+  .dashboard-grid {
+    max-width: 2200px;
+    padding: clamp(32px, 3vw, 48px);
+    gap: clamp(28px, 3vw, 42px);
+  }
+
+  .temp-large {
+    font-size: clamp(120px, 9vw, 160px);
+  }
+
+  .temp-unit {
+    font-size: clamp(40px, 3.5vw, 56px);
+  }
+
+  .center-graphic {
+    width: clamp(240px, 18vw, 320px);
+    height: clamp(240px, 18vw, 320px);
+  }
+
+  .clock-face {
+    width: clamp(220px, 16vw, 280px);
+    height: clamp(220px, 16vw, 280px);
+  }
+
+  .clock-time {
+    font-size: clamp(56px, 5vw, 72px);
+  }
+}
+
+/* Very large displays / Digital signage (2560px and above) */
+@media (min-width: 2560px) {
+  .dashboard-grid {
+    max-width: 2400px;
+  }
+
+  .header {
+    padding: clamp(24px, 2vw, 32px) clamp(48px, 4vw, 80px);
+  }
+
+  .nav-link {
+    font-size: clamp(20px, 1.8vw, 28px);
+    padding: clamp(16px, 1.5vw, 24px) clamp(28px, 2.5vw, 40px);
+    min-height: 72px;
+  }
+
+  .temp-large {
+    font-size: clamp(140px, 10vw, 180px);
+  }
+
+  .center-graphic {
+    width: clamp(280px, 20vw, 360px);
+    height: clamp(280px, 20vw, 360px);
+  }
+
+  .clock-face {
+    width: clamp(260px, 18vw, 320px);
+    height: clamp(260px, 18vw, 320px);
+  }
+}
+

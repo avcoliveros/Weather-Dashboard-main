@@ -1,0 +1,11 @@
+/* Font configuration - uses system fonts */
+
+/* Helpful utility: prefer the custom font in root */
+:root {
+  --ui-font: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* You can import this file or rely on the body rule being present */
+body {
+  font-family: var(--ui-font, 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif);
+}

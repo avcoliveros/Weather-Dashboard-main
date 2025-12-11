@@ -1,0 +1,297 @@
+/**
+ * Dashboard Specific Styles
+ * Contains all styles specific to the dashboard layout and components
+ */
+
+/* Dashboard Layout */
+.dashboard {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f4f8 0%, #e6f0ff 100%);
+    padding: 2rem 0;
+    color: var(--text-primary);
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Header Styles */
+.dashboard-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.dashboard-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dashboard-subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.current-time {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    white-space: nowrap;
+}
+
+/* Grid Layout */
+.grid1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Card Styles */
+.grid-card {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.grid-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.grid-card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.grid-card-title i {
+    color: var(--primary);
+}
+
+.grid-card-content {
+    flex: 1;
+}
+
+/* Weather Specific Styles */
+.weather-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.weather-metric {
+    background: var(--background);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.weather-metric:hover {
+    transform: translateY(-2px);
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0.25rem 0;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Wind Direction */
+.wind-arrow-wrap {
+    margin: 0 auto;
+    width: 100px;
+    height: 100px;
+    position: relative;
+}
+
+.wind-arrow {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-out;
+}
+
+/* Hourly Forecast */
+.hourly-track-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 0;
+}
+
+.hourly-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--background);
+}
+
+.hourly-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.hourly-track::-webkit-scrollbar-track {
+    background: var(--background);
+    border-radius: 3px;
+}
+
+.hourly-track::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+    border-radius: 3px;
+}
+
+.hourly-item {
+    flex: 0 0 auto;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    background: var(--background);
+    border-radius: var(--radius);
+    min-width: 80px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hourly-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.hourly-time {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.hourly-temp {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .grid1 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem 1rem;
+    }
+    
+    .dashboard-title {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .current-time {
+        margin-top: 1rem;
+    }
+    
+    .grid1 {
+        grid-template-columns: 1fr;
+    }
+    
+    .weather-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .weather-summary {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-container {
+        padding: 0 1rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Utility Classes */
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Status Indicators */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.status-active {
+    background-color: var(--success);
+}
+
+.status-inactive {
+    background-color: var(--danger);
+}
+
+.status-warning {
+    background-color: var(--warning);
+}
